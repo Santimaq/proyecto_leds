@@ -1,0 +1,52 @@
+from machine import Pin
+import time
+import sys
+
+# LEDs
+led_pins = [15, 14, 13]
+leds = [Pin(p, Pin.OUT) for p in led_pins]
+
+def apagar():
+    for l in leds:
+        l.value(0)
+
+def secuencia():
+    for l in leds:
+        apagar()
+        l.value(1)
+        time.sleep(0.2)
+
+def parpadeo():
+    for l in leds:
+        l.toggle()
+
+apagar()
+print("READY")
+
+while True:
+    cmd = sys.stdin.readline().strip()
+
+    if not cmd:
+        continue
+
+    if cmd == "LED1_ON":
+        apagar()
+        leds[0].value(1)
+
+    elif cmd == "LED2_ON":
+        apagar()
+        leds[1].value(1)
+
+    elif cmd == "LED3_ON":
+        apagar()
+        leds[2].value(1)
+
+    elif cmd == "ALL_OFF":
+        apagar()
+
+    elif cmd == "SECUENCIA":
+        secuencia()
+
+    elif cmd == "PARPADEO":
+        parpadeo()
+
